@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematik Abschlussprüfung 2011 – Lösungen</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=JetBrains+Mono:wght@400;500&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #12110f;
+    --surface: #1a1915;
+    --card: #211f1b;
+    --border: #32302a;
+    --gold: #d4a843;
+    --gold2: #f0c76a;
+    --teal: #4db8b0;
+    --rose: #e07070;
+    --violet: #9b7fd4;
+    --sage: #7db87d;
+    --text: #ede8df;
+    --muted: #7a7568;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 300;
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(160deg, #1e1b14 0%, #12110f 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+  }
+  .year-tag {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.2rem 0.8rem;
+    border-radius: 2px;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.1em;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2.6rem);
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  header p { color: var(--muted); margin-top: 0.4rem; font-size: 0.9rem; }
+
+  main { max-width: 900px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin: 2.5rem 0 0.9rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .task-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem 1.7rem;
+    margin-bottom: 1.3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .task-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+  }
+  .task-card.gold::before { background: var(--gold); }
+  .task-card.teal::before { background: var(--teal); }
+  .task-card.rose::before { background: var(--rose); }
+  .task-card.violet::before { background: var(--violet); }
+  .task-card.sage::before { background: var(--sage); }
+
+  .task-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .task-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    background: var(--border);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    color: var(--muted);
+  }
+  .be-badge {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold2);
+    background: rgba(212,168,67,0.1);
+    border: 1px solid rgba(212,168,67,0.25);
+    padding: 0.15rem 0.55rem;
+    border-radius: 99px;
+  }
+
+  .sub { margin-bottom: 1rem; }
+  .sub-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+    letter-spacing: 0.04em;
+  }
+
+  .result {
+    background: rgba(77,184,176,0.08);
+    border: 1px solid rgba(77,184,176,0.22);
+    border-radius: 6px;
+    padding: 0.5rem 0.9rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--teal);
+    display: inline-block;
+    margin-top: 0.3rem;
+  }
+  .result.gold { background: rgba(212,168,67,0.08); border-color: rgba(212,168,67,0.22); color: var(--gold2); }
+  .result.sage { background: rgba(125,184,125,0.08); border-color: rgba(125,184,125,0.25); color: var(--sage); }
+  .result.rose { background: rgba(224,112,112,0.08); border-color: rgba(224,112,112,0.25); color: var(--rose); }
+
+  .steps {
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: 0.4rem 0;
+    line-height: 1.95;
+  }
+  .steps span { color: var(--text); }
+  .steps .arr { color: var(--gold); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  @media(max-width:580px){ .two-col { grid-template-columns: 1fr; } }
+
+  .check { color: var(--sage); font-weight: 600; }
+  .wrong { color: var(--rose); font-weight: 600; }
+
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+  .choice-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    background: rgba(155,127,212,0.12);
+    border: 1px solid rgba(155,127,212,0.3);
+    color: var(--violet);
+    padding: 0.15rem 0.6rem;
+    border-radius: 99px;
+  }
+
+  p { margin-bottom: 0.45rem; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="year-tag">SACHSEN · 2011</div>
+  <h1>Schriftliche Abschlussprüfung Mathematik</h1>
+  <p>Realschulabschluss · Vollständige Lösungen mit Visualisierungen</p>
+</header>
+
+<main>
+
+<!-- ===== TEIL A ===== -->
+<div class="section-label">Teil A — Arbeitsblatt (ohne Hilfsmittel)</div>
+
+<!-- A1: Rechnen -->
+<div class="task-card gold">
+  <div class="task-title"><span class="task-num">A1</span> Berechnen <span class="be-badge">4 BE</span></div>
+  <div class="two-col">
+    <div class="sub">
+      <div class="sub-label">a) Schriftliche Division 16,4 ÷ 0,32</div>
+      <div class="steps">1 6 , 4 ÷ 0 , 3 2<br><span class="arr">→</span> 1640 ÷ 32 = <span>51,25</span></div>
+      <div class="result gold">51,25</div>
+    </div>
+    <div class="sub">
+      <div class="sub-label">b) Dritte Binomische Formel</div>
+      <div class="steps">(½ + ¼) · (½ − ¼)<br>= (¾) · (¼)<br><span class="arr">→</span> <span>3/16</span></div>
+      <div class="result gold">3/16</div>
+    </div>
+    <div class="sub">
+      <div class="sub-label">c) Flächeneinheiten</div>
+      <div class="steps">1 ha = 10 000 m²<br>10 000 − 500 = <span>9 500 m²</span></div>
+      <div class="result gold">9 500 m²</div>
+    </div>
+    <div class="sub">
+      <div class="sub-label">d) Prozentrechnung</div>
+      <div class="steps">5% × 3000 g<br>= 0,05 × 3000 = <span>150 g</span></div>
+      <div class="result gold">150 g</div>
+    </div>
+  </div>
+</div>
+
+<!-- A2: Würfelkiste -->
+<div class="task-card teal">
+  <div class="task-title"><span class="task-num">A2</span> Würfelkiste — wie viele Würfel passen noch? <span class="be-badge">1 BE</span></div>
+  <svg width="100%" viewBox="0 0 380 140" style="max-width:380px;margin:0.5rem 0 0.8rem">
+    <!-- Kiste gesamt: 4×3×2 = 24 Würfel -->
+    <!-- Bereits 8 eingeschichtet laut Bild (untere Schicht halb voll) -->
+    <!-- Kiste: 4 breit, 3 tief, 2 hoch = 24 gesamt -->
+    <!-- Isometrische Würfelgitter-Darstellung -->
+    <!-- Outer box outline -->
+    <rect x="20" y="20" width="160" height="100" rx="4" fill="rgba(77,184,176,0.06)" stroke="var(--teal)" stroke-width="1.5"/>
+    <!-- Grid 4×2 front face -->
+    <line x1="60" y1="20" x2="60" y2="120" stroke="rgba(77,184,176,0.3)" stroke-width="1"/>
+    <line x1="100" y1="20" x2="100" y2="120" stroke="rgba(77,184,176,0.3)" stroke-width="1"/>
+    <line x1="140" y1="20" x2="140" y2="120" stroke="rgba(77,184,176,0.3)" stroke-width="1"/>
+    <line x1="20" y1="70" x2="180" y2="70" stroke="rgba(77,184,176,0.3)" stroke-width="1"/>
+    <!-- Filled (already placed) - highlight bottom-left 2×2 in front -->
+    <rect x="20" y="70" width="80" height="50" fill="rgba(77,184,176,0.2)" stroke="none"/>
+    <text x="60" y="100" fill="var(--teal)" font-family="JetBrains Mono,monospace" font-size="11" text-anchor="middle">bereits drin</text>
+
+    <!-- Info boxes -->
+    <rect x="210" y="20" width="155" height="100" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+    <text x="288" y="48" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">Kiste: 4 × 3 × 2</text>
+    <text x="288" y="65" fill="var(--text)" font-family="JetBrains Mono,monospace" font-size="11" text-anchor="middle">= 24 Würfel gesamt</text>
+    <line x1="225" y1="74" x2="355" y2="74" stroke="var(--border)" stroke-width="1"/>
+    <text x="288" y="90" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">− 8 bereits platziert</text>
+    <text x="288" y="108" fill="var(--gold2)" font-family="JetBrains Mono,monospace" font-size="13" text-anchor="middle" font-weight="600">= 16 noch frei</text>
+  </svg>
+  <div class="result">Noch 16 Würfel</div>
+</div>
+
+<!-- A3: Ausmultiplizieren -->
+<div class="task-card rose">
+  <div class="task-title"><span class="task-num">A3</span> Produkt → Summe (Ausmultiplizieren) <span class="be-badge">1 BE</span></div>
+  <svg width="100%" viewBox="0 0 420 80" style="max-width:420px;margin:0.4rem 0">
+    <!-- Term -->
+    <text x="30" y="45" fill="var(--text)" font-family="JetBrains Mono,monospace" font-size="16">4y · (3x + 15)</text>
+    <!-- Arrow -->
+    <text x="210" y="48" fill="var(--gold)" font-family="Nunito,sans-serif" font-size="22">→</text>
+    <!-- Arrows showing distribution -->
+    <path d="M 90,30 Q 150,10 185,30" fill="none" stroke="var(--teal)" stroke-width="1.5" marker-end="url(#arr)"/>
+    <path d="M 90,32 Q 170,60 215,35" fill="none" stroke="var(--rose)" stroke-width="1.5"/>
+    <text x="240" y="45" fill="var(--teal)" font-family="JetBrains Mono,monospace" font-size="15">12xy + 60y</text>
+    <!-- labels -->
+    <text x="130" y="15" fill="var(--teal)" font-family="JetBrains Mono,monospace" font-size="9">×3x</text>
+    <text x="150" y="68" fill="var(--rose)" font-family="JetBrains Mono,monospace" font-size="9">×15</text>
+  </svg>
+  <div class="result rose">12xy + 60y</div>
+</div>
+
+<!-- A6: Winkel -->
+<div class="task-card violet">
+  <div class="task-title"><span class="task-num">A6</span> Winkel β im Kreis (Thales / Umfangswinkel) <span class="be-badge">1 BE</span></div>
+  <svg width="100%" viewBox="0 0 280 200" style="max-width:260px;margin:0.4rem 0">
+    <!-- Kreis -->
+    <circle cx="130" cy="110" r="75" fill="none" stroke="var(--border)" stroke-width="1.5"/>
+    <circle cx="130" cy="110" r="3" fill="var(--muted)"/>
+    <!-- M -->
+    <text x="135" y="118" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="10">M</text>
+    <!-- Durchmesser AB -->
+    <line x1="55" y1="110" x2="205" y2="110" stroke="var(--border)" stroke-width="1.5"/>
+    <circle cx="55" cy="110" r="4" fill="var(--rose)"/>
+    <circle cx="205" cy="110" r="4" fill="var(--rose)"/>
+    <text x="42" y="108" fill="var(--rose)" font-family="JetBrains Mono,monospace" font-size="11">A</text>
+    <text x="210" y="108" fill="var(--rose)" font-family="JetBrains Mono,monospace" font-size="11">B</text>
+    <!-- Punkt C oben auf Kreis -->
+    <circle cx="130" cy="35" r="4" fill="var(--gold2)"/>
+    <text x="133" y="30" fill="var(--gold2)" font-family="JetBrains Mono,monospace" font-size="11">C</text>
+    <!-- Linien AC, BC -->
+    <line x1="55" y1="110" x2="130" y2="35" stroke="var(--teal)" stroke-width="1.5"/>
+    <line x1="205" y1="110" x2="130" y2="35" stroke="var(--teal)" stroke-width="1.5"/>
+    <!-- Winkel 32° bei A -->
+    <text x="62" y="100" fill="var(--violet)" font-family="JetBrains Mono,monospace" font-size="10">32°</text>
+    <!-- β bei B -->
+    <text x="182" y="100" fill="var(--gold2)" font-family="JetBrains Mono,monospace" font-size="11">β</text>
+    <!-- γ bei C -->
+    <text x="122" y="52" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="10">γ</text>
+    <!-- Explanation -->
+    <text x="130" y="175" fill="var(--muted)" font-family="Nunito,sans-serif" font-size="10" text-anchor="middle">AB ist Durchmesser → Thales: γ = 90°</text>
+    <text x="130" y="190" fill="var(--muted)" font-family="Nunito,sans-serif" font-size="10" text-anchor="middle">β = 180° − 90° − 32° = 58°</text>
+  </svg>
+  <div class="steps">AB ist Durchmesser → Thaleskreis: γ = 90°<br>Winkelsumme im △: β = 180° − 90° − 32° = <span>58°</span></div>
+  <div class="result">β = 58°</div>
+</div>
+
+<!-- A7: Wahr/Falsch -->
+<div class="task-card sage">
+  <div class="task-title"><span class="task-num">A7</span> f(x) = (x − 4)² — Wahr oder Falsch? <span class="be-badge">1 BE</span></div>
+  <svg width="100%" viewBox="0 0 340 160" style="max-width:340px;margin:0.4rem 0;background:#161410;border-radius:8px">
+    <!-- Achsen -->
+    <line x1="20" y1="130" x2="320" y2="130" stroke="var(--border)" stroke-width="1.5"/>
+    <line x1="80" y1="10" x2="80" y2="145" stroke="var(--border)" stroke-width="1.5"/>
+    <!-- x-Labels -->
+    <text x="80" y="143" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">0</text>
+    <text x="200" y="143" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">4</text>
+    <text x="312" y="143" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">x</text>
+    <!-- Parabel f(x)=(x-4)², Scheitelpunkt bei x=4, y=0 → svg(200,130) -->
+    <!-- Scale: 1 unit = 30px x, origin_x=80; y: scale 10px/unit, origin_y=130 -->
+    <!-- x=1 → f=9 → y=130-90=40; x=2 → f=4 → y=90; x=3 → f=1 → y=120; x=4 → f=0 → y=130; x=5 → f=1 → y=120; x=6 → f=4 → y=90; x=7 → f=9 → y=40 -->
+    <polyline points="20,40 50,90 80,130 110,120 140,90 170,40 200,130 230,120 260,90 290,40"
+      fill="none" stroke="none"/>
+    <!-- Correct parabola scaled: x_svg=80+(x-1)*30, starting x=1 -->
+    <!-- x=1→f=9→y=130-90=40; actually let's scale y by 8 -->
+    <!-- y_svg = 130 - f(x)*8 -->
+    <polyline
+      points="20,58 50,98 80,126 110,130 140,126 170,98 200,50 230,98 260,126"
+      fill="none" stroke="var(--sage)" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Scheitelpunkt -->
+    <circle cx="110" cy="130" r="5" fill="var(--sage)"/>
+    <text x="110" y="123" fill="var(--sage)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">x₀=4</text>
+    <text x="270" y="50" fill="var(--sage)" font-family="JetBrains Mono,monospace" font-size="10">f(x)</text>
+  </svg>
+  <div class="two-col" style="margin-top:0.6rem">
+    <div>
+      <p style="font-size:0.88rem">„Graph ist eine Gerade" →</p>
+      <span class="wrong">✗ FALSCH</span>
+      <p style="font-size:0.82rem;color:var(--muted);margin-top:0.3rem">Es ist eine Parabel (quadratische Funktion).</p>
+    </div>
+    <div>
+      <p style="font-size:0.88rem">„Nullstelle bei x₀ = 4" →</p>
+      <span class="check">✓ WAHR</span>
+      <p style="font-size:0.82rem;color:var(--muted);margin-top:0.3rem">f(4) = (4−4)² = 0 ✓</p>
+    </div>
+  </div>
+</div>
+
+<!-- A9: Waagen -->
+<div class="task-card gold">
+  <div class="task-title"><span class="task-num">A9</span> Gleichgewicht der Waagen — Karos gesucht <span class="be-badge">1 BE</span></div>
+  <svg width="100%" viewBox="0 0 460 130" style="max-width:460px;margin:0.5rem 0">
+    <!-- Waage 1: ♥ ♦ = ♠♠♠ → ♥+♦=3♠ -->
+    <rect x="5" y="10" width="130" height="105" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+    <text x="70" y="28" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">Waage 1</text>
+    <line x1="15" y1="90" x2="125" y2="90" stroke="var(--gold)" stroke-width="2"/>
+    <text x="30" y="82" fill="var(--rose)" font-family="Nunito,sans-serif" font-size="16">♥♦</text>
+    <text x="80" y="82" fill="var(--sage)" font-family="Nunito,sans-serif" font-size="14">♠♠♠</text>
+    <text x="70" y="108" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">♥+♦ = 3♠</text>
+
+    <!-- Waage 2: ♠ = ♥♥ → ♠=2♥ -->
+    <rect x="160" y="10" width="130" height="105" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+    <text x="225" y="28" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">Waage 2</text>
+    <line x1="170" y1="90" x2="280" y2="90" stroke="var(--gold)" stroke-width="2"/>
+    <text x="195" y="82" fill="var(--sage)" font-family="Nunito,sans-serif" font-size="16">♠</text>
+    <text x="230" y="82" fill="var(--rose)" font-family="Nunito,sans-serif" font-size="14">♥♥</text>
+    <text x="225" y="108" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">♠ = 2♥</text>
+
+    <!-- Waage 3: ♥♠♠ = ♦ ? -->
+    <rect x="315" y="10" width="135" height="105" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+    <text x="383" y="28" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">Waage 3</text>
+    <line x1="325" y1="90" x2="440" y2="90" stroke="var(--gold)" stroke-width="2"/>
+    <text x="348" y="82" fill="var(--rose)" font-family="Nunito,sans-serif" font-size="14">♥♠♠</text>
+    <text x="415" y="82" fill="var(--gold2)" font-family="Nunito,sans-serif" font-size="18">?</text>
+    <text x="383" y="108" fill="var(--gold2)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">♥+2♠ = ?♦</text>
+  </svg>
+  <div class="steps">
+    Waage 2: ♠ = 2♥<br>
+    Waage 1: ♥ + ♦ = 3♠ = 6♥  →  ♦ = 5♥<br>
+    Waage 3: ♥ + 2♠ = ♥ + 4♥ = 5♥ = <span>1♦</span>
+  </div>
+  <div class="result gold">1 Karo ♦</div>
+</div>
+
+<hr class="div">
+
+<!-- ===== TEIL B ===== -->
+<div class="section-label">Teil B — Pflichtaufgaben</div>
+
+<!-- Aufgabe 1: Statistik Auszubildende -->
+<div class="task-card gold">
+  <div class="task-title"><span class="task-num">Aufgabe 1</span> Auszubildende im Freistaat Sachsen <span class="be-badge">5 BE</span></div>
+
+  <!-- Balkendiagramm -->
+  <div class="sub">
+    <div class="sub-label">Übersicht: Auszubildende 2000–2009</div>
+    <svg width="100%" viewBox="0 0 500 200" style="max-width:500px;margin:0.4rem 0">
+      <!-- Achsen -->
+      <line x1="70" y1="170" x2="480" y2="170" stroke="var(--border)" stroke-width="1.5"/>
+      <line x1="70" y1="20" x2="70" y2="170" stroke="var(--border)" stroke-width="1.5"/>
+      <!-- Y-Labels: 0 to 120000, step 30000 -->
+      <g font-family="JetBrains Mono,monospace" font-size="8" fill="var(--muted)" text-anchor="end">
+        <text x="65" y="173">0</text>
+        <text x="65" y="133">30k</text>
+        <text x="65" y="93">60k</text>
+        <text x="65" y="53">90k</text>
+        <text x="65" y="20">120k</text>
+      </g>
+      <!-- Grid lines -->
+      <g stroke="var(--surface)" stroke-width="1">
+        <line x1="70" y1="133" x2="480" y2="133"/>
+        <line x1="70" y1="93" x2="480" y2="93"/>
+        <line x1="70" y1="53" x2="480" y2="53"/>
+      </g>
+      <!-- Scale: 120000=150px height, 1px=800 -->
+      <!-- 2000: m=59642 h=74.6, w=26821... wait use männlich/weiblich -->
+      <!-- Bar groups: x positions 90,190,290,390 -->
+      <!-- männlich: gold, weiblich: rose -->
+      <!-- 2000: m=59642→74.6px, w=41364→51.7px -->
+      <!-- 2003: m=55692→69.6, w=34304→42.9 -->
+      <!-- 2006: m=55422→69.3, w=31320→39.2 -->
+      <!-- 2009: m=44928→56.2, w=26821→33.5 -->
+
+      <!-- 2000 -->
+      <rect x="90" y="95" width="25" height="75" rx="2" fill="rgba(212,168,67,0.7)" stroke="var(--gold)" stroke-width="1"/>
+      <rect x="117" y="118" width="25" height="52" rx="2" fill="rgba(224,112,112,0.7)" stroke="var(--rose)" stroke-width="1"/>
+      <text x="109" y="185" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">2000</text>
+
+      <!-- 2003 -->
+      <rect x="195" y="100" width="25" height="70" rx="2" fill="rgba(212,168,67,0.7)" stroke="var(--gold)" stroke-width="1"/>
+      <rect x="222" y="127" width="25" height="43" rx="2" fill="rgba(224,112,112,0.7)" stroke="var(--rose)" stroke-width="1"/>
+      <text x="214" y="185" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">2003</text>
+
+      <!-- 2006 -->
+      <rect x="300" y="101" width="25" height="69" rx="2" fill="rgba(212,168,67,0.7)" stroke="var(--gold)" stroke-width="1"/>
+      <rect x="327" y="131" width="25" height="39" rx="2" fill="rgba(224,112,112,0.7)" stroke="var(--rose)" stroke-width="1"/>
+      <text x="319" y="185" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">2006</text>
+
+      <!-- 2009 -->
+      <rect x="405" y="100" width="25" height="56" rx="2" fill="rgba(212,168,67,0.85)" stroke="var(--gold)" stroke-width="1.5"/>
+      <rect x="432" y="136" width="25" height="34" rx="2" fill="rgba(224,112,112,0.85)" stroke="var(--rose)" stroke-width="1.5"/>
+      <text x="424" y="185" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">2009</text>
+
+      <!-- Legend -->
+      <rect x="80" y="10" width="10" height="8" fill="rgba(212,168,67,0.7)" stroke="var(--gold)" stroke-width="1"/>
+      <text x="95" y="18" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="8">männlich</text>
+      <rect x="155" y="10" width="10" height="8" fill="rgba(224,112,112,0.7)" stroke="var(--rose)" stroke-width="1"/>
+      <text x="170" y="18" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="8">weiblich</text>
+    </svg>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">a) Weniger weibliche Auszubildende 2009 vs. 2000</div>
+    <div class="steps">41 364 − 26 821 = <span>14 543</span></div>
+    <div class="result">14 543 weniger weibliche Azubis</div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">b) Rückgang männliche Azubis 2009 vs. 2006 in %</div>
+    <div class="steps">
+      (55 422 − 44 928) / 55 422 × 100<br>
+      = 10 494 / 55 422 × 100<br>
+      <span class="arr">→</span> <span>≈ 18,9 %</span>
+    </div>
+    <div class="result">≈ 18,9 % Rückgang</div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">c) Jugendliche mit Realschulabschluss 2009 (50,9 %)</div>
+    <!-- Tortendiagramm -->
+    <svg width="100%" viewBox="0 0 360 160" style="max-width:360px;margin:0.4rem 0">
+      <!-- Pie: 50.9% highlighted -->
+      <!-- Segments (rough arcs): ohne HS: 4.6%, HS: 25.2%, RS: 50.9%, Hochschule: 19.3% -->
+      <!-- Total 360°: ohne=16.6°, HS=90.7°, RS=183.2°, Hoch=69.5° -->
+      <g transform="translate(90,80)">
+        <!-- RS: 50.9% gold, from -90° to 183.2°-90°=93.2° -->
+        <!-- ohne HS: 4.6%=16.6°, HS:25.2%=90.7°, RS:50.9%=183.2°, Hoch:19.3%=69.5° -->
+        <!-- Start angles: ohne=0°, HS=16.6°, RS=107.3°, Hoch=290.5° -->
+        <!-- Arc path: M cx cy L x1 y1 arc x2 y2 -->
+        <!-- ohne: 0 to 16.6° -->
+        <path d="M0,0 L70,0 A70,70 0,0,1 67.2,20.0 Z" fill="rgba(77,184,176,0.5)" stroke="var(--bg)" stroke-width="1.5"/>
+        <!-- HS: 16.6 to 107.3° -->
+        <path d="M0,0 L67.2,20.0 A70,70 0,0,1 -20.9,66.7 Z" fill="rgba(155,127,212,0.5)" stroke="var(--bg)" stroke-width="1.5"/>
+        <!-- RS: 107.3 to 290.5° (183.2° = large arc) -->
+        <path d="M0,0 L-20.9,66.7 A70,70 0,1,1 22.4,-66.4 Z" fill="rgba(212,168,67,0.8)" stroke="var(--bg)" stroke-width="2"/>
+        <!-- Hoch: 290.5 to 360° -->
+        <path d="M0,0 L22.4,-66.4 A70,70 0,0,1 70,0 Z" fill="rgba(224,112,112,0.5)" stroke="var(--bg)" stroke-width="1.5"/>
+        <!-- Label RS -->
+        <text x="-25" y="15" fill="var(--gold2)" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" text-anchor="middle">50,9%</text>
+      </g>
+      <!-- Legend -->
+      <g transform="translate(185,20)" font-family="JetBrains Mono,monospace" font-size="9" fill="var(--muted)">
+        <rect x="0" y="0" width="8" height="8" fill="rgba(77,184,176,0.5)"/>
+        <text x="12" y="8">ohne HS: 4,6%</text>
+        <rect x="0" y="18" width="8" height="8" fill="rgba(155,127,212,0.5)"/>
+        <text x="12" y="26">HS: 25,2%</text>
+        <rect x="0" y="36" width="8" height="8" fill="rgba(212,168,67,0.8)"/>
+        <text x="12" y="44">RS: 50,9% ←</text>
+        <rect x="0" y="54" width="8" height="8" fill="rgba(224,112,112,0.5)"/>
+        <text x="12" y="62">Hochschule: 19,3%</text>
+      </g>
+    </svg>
+    <div class="steps">23 782 × 0,509 = <span>12 105</span></div>
+    <div class="result">≈ 12 105 Jugendliche mit Realschulabschluss</div>
+  </div>
+</div>
+
+<!-- Aufgabe 2: Sinusfunktionen -->
+<div class="task-card teal">
+  <div class="task-title"><span class="task-num">Aufgabe 2</span> Sinusfunktionen f und g <span class="be-badge">6 BE</span></div>
+
+  <div class="sub">
+    <div class="sub-label">a) Graphen f(x) = 2,5·sin(x) und g(x) = sin(2x) im Intervall [0; 2π]</div>
+    <svg width="100%" viewBox="-10 -20 510 200" style="max-width:510px;background:#161410;border-radius:8px;padding:8px">
+      <defs>
+        <pattern id="g2" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M40 0L0 0 0 40" fill="none" stroke="#1e1b14" stroke-width="0.8"/>
+        </pattern>
+      </defs>
+      <rect x="-10" y="-20" width="510" height="200" fill="url(#g2)"/>
+      <!-- Axes: origin (20, 90) -->
+      <line x1="10" y1="90" x2="500" y2="90" stroke="var(--border)" stroke-width="1.5"/>
+      <line x1="20" y1="5" x2="20" y2="175" stroke="var(--border)" stroke-width="1.5"/>
+      <!-- x-tick labels: π/2, π, 3π/2, 2π — scale: 2π=400px, so π=200, π/2=100 -->
+      <!-- origin x=20 -->
+      <g font-family="JetBrains Mono,monospace" font-size="9" fill="var(--muted)" text-anchor="middle">
+        <text x="120" y="103">π/2</text>
+        <text x="220" y="103">π</text>
+        <text x="320" y="103">3π/2</text>
+        <text x="420" y="103">2π</text>
+        <text x="490" y="93">x</text>
+      </g>
+      <!-- y-ticks -->
+      <g font-family="JetBrains Mono,monospace" font-size="8" fill="var(--muted)" text-anchor="end">
+        <text x="15" y="55">2,5</text>
+        <text x="15" y="123">-1</text>
+        <text x="15" y="58">1</text>
+        <text x="15" y="130">-2,5</text>
+      </g>
+      <!-- f(x) = 2.5 sin(x): amplitude 2.5, period 2π=400px -->
+      <!-- y_svg = 90 - f(x)*32 (scale: 1 unit = 32px) -->
+      <!-- Points: x=0→0, π/2→2.5, π→0, 3π/2→-2.5, 2π→0 -->
+      <!-- x_svg = 20 + x_rad*400/(2π) = 20 + x_rad*63.66 -->
+      <polyline
+        points="20,90 45,72 70,52 95,35 120,10 145,35 170,52 195,70 220,90 245,110 270,128 295,145 320,170 345,145 370,128 395,110 420,90"
+        fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="428" y="88" fill="var(--gold)" font-family="JetBrains Mono,monospace" font-size="10">f(x)</text>
+      <text x="428" y="99" fill="var(--gold)" font-family="JetBrains Mono,monospace" font-size="8">2,5·sin(x)</text>
+
+      <!-- g(x) = sin(2x): amplitude 1, period π=200px -->
+      <!-- Scale y: 1 unit = 32px -->
+      <!-- x=0→0, π/4→1, π/2→0, 3π/4→-1, π→0, 5π/4→1, 3π/2→0, 7π/4→-1, 2π→0 -->
+      <!-- x_svg=20+(π/4)*63.66=70 -->
+      <polyline
+        points="20,90 45,72 70,58 95,72 120,90 145,108 170,122 195,108 220,90 245,72 270,58 295,72 320,90 345,108 370,122 395,108 420,90"
+        fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="428" y="118" fill="var(--teal)" font-family="JetBrains Mono,monospace" font-size="10">g(x)</text>
+      <text x="428" y="129" fill="var(--teal)" font-family="JetBrains Mono,monospace" font-size="8">sin(2x)</text>
+
+      <!-- Highlight P1 -->
+      <!-- x=3π/4 → x_svg=20+0.75*200=170; f(3π/4)=2.5*sin(3π/4)=2.5*0.7071=1.768 → y=90-1.768*32=33.4 -->
+      <circle cx="170" cy="34" r="5" fill="var(--rose)" stroke="var(--bg)" stroke-width="1.5"/>
+      <text x="178" y="30" fill="var(--rose)" font-family="JetBrains Mono,monospace" font-size="9">P₁</text>
+    </svg>
+  </div>
+
+  <div class="two-col" style="margin-top:0.8rem">
+    <div class="sub">
+      <div class="sub-label">b) Kleinste Periode von g(x) = sin(2x)</div>
+      <div class="steps">Faktor 2 → Periode = 2π/2 = <span>π</span></div>
+      <div class="result">T = π</div>
+    </div>
+    <div class="sub">
+      <div class="sub-label">c) P₁(3π/4 ; y₁) auf f</div>
+      <div class="steps">y₁ = 2,5 · sin(3π/4)<br>= 2,5 · (√2/2)<br>= 2,5 · 0,7071<br><span class="arr">→</span> <span>y₁ ≈ 1,77</span></div>
+      <div class="result">y₁ ≈ 1,77</div>
+    </div>
+  </div>
+</div>
+
+<!-- Aufgabe 3: Spenden-Statistik -->
+<div class="task-card rose">
+  <div class="task-title"><span class="task-num">Aufgabe 3</span> Spendensammlung — Statistik <span class="be-badge">7 BE</span></div>
+
+  <!-- Strichliste Auswertung -->
+  <div class="sub">
+    <div class="sub-label">Strichliste auswerten</div>
+    <svg width="100%" viewBox="0 0 500 170" style="max-width:500px;margin:0.4rem 0">
+      <!-- Table header -->
+      <rect x="10" y="10" width="480" height="150" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+      <rect x="10" y="10" width="480" height="25" rx="6" fill="var(--border)"/>
+      <text x="100" y="26" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">Betrag</text>
+      <text x="230" y="26" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">Anzahl</text>
+      <text x="360" y="26" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">Summe</text>
+      <text x="450" y="26" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">Bar</text>
+      <!-- Data rows -->
+      <g font-family="JetBrains Mono,monospace" font-size="10" fill="var(--text)">
+        <!-- 2€: ||||III = 8 -->
+        <text x="100" y="50" text-anchor="middle">2,– €</text>
+        <text x="230" y="50" text-anchor="middle">8</text>
+        <text x="360" y="50" fill="var(--rose)" text-anchor="middle">16,00 €</text>
+        <rect x="415" y="40" width="55" height="12" rx="2" fill="rgba(224,112,112,0.3)"/>
+        <rect x="415" y="40" width="55" height="12" rx="2" fill="rgba(224,112,112,0.5)"/>
+
+        <!-- 3€: //// = 4 -->
+        <text x="100" y="72" text-anchor="middle">3,– €</text>
+        <text x="230" y="72" text-anchor="middle">4</text>
+        <text x="360" y="72" fill="var(--rose)" text-anchor="middle">12,00 €</text>
+        <rect x="415" y="62" width="28" height="12" rx="2" fill="rgba(224,112,112,0.4)"/>
+
+        <!-- 4€: ||||| | = 6 -->
+        <text x="100" y="94" text-anchor="middle">4,– €</text>
+        <text x="230" y="94" text-anchor="middle">6</text>
+        <text x="360" y="94" fill="var(--rose)" text-anchor="middle">24,00 €</text>
+        <rect x="415" y="84" width="42" height="12" rx="2" fill="rgba(224,112,112,0.45)"/>
+
+        <!-- 5€: ||||| | = 6 -->
+        <text x="100" y="116" text-anchor="middle">5,– €</text>
+        <text x="230" y="116" text-anchor="middle">6</text>
+        <text x="360" y="116" fill="var(--rose)" text-anchor="middle">30,00 €</text>
+        <rect x="415" y="106" width="42" height="12" rx="2" fill="rgba(224,112,112,0.5)"/>
+
+        <!-- 7,50€: // = 2 -->
+        <text x="100" y="138" text-anchor="middle">7,50 €</text>
+        <text x="230" y="138" text-anchor="middle">2</text>
+        <text x="360" y="138" fill="var(--rose)" text-anchor="middle">15,00 €</text>
+        <rect x="415" y="128" width="14" height="12" rx="2" fill="rgba(224,112,112,0.35)"/>
+
+        <!-- 10€: | = 1 -->
+        <!-- 100€: | = 1 -->
+      </g>
+      <!-- Line below table -->
+      <line x1="10" y1="145" x2="490" y2="145" stroke="var(--border)" stroke-width="1"/>
+      <text x="100" y="158" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">10€: 1 | 100€: 1</text>
+      <text x="360" y="158" fill="var(--gold2)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">10+100 = 110 €</text>
+    </svg>
+  </div>
+
+  <!-- a) Balkendiagramm -->
+  <div class="sub">
+    <div class="sub-label">a) Häufigkeitsdiagramm</div>
+    <svg width="100%" viewBox="0 0 420 160" style="max-width:420px;margin:0.4rem 0">
+      <line x1="50" y1="130" x2="410" y2="130" stroke="var(--border)" stroke-width="1.5"/>
+      <line x1="50" y1="20" x2="50" y2="135" stroke="var(--border)" stroke-width="1.5"/>
+      <!-- Bars: scale 1unit=15px, max=8 -->
+      <!-- 2€: n=8 → h=120; 3€: 4→60; 4€: 6→90; 5€: 6→90; 7.5€: 2→30; 10€: 1→15; 100€: 1→15 -->
+      <g fill="rgba(224,112,112,0.6)" stroke="var(--rose)" stroke-width="1">
+        <rect x="60" y="10" width="35" height="120" rx="3"/>
+        <rect x="105" y="70" width="35" height="60" rx="3"/>
+        <rect x="150" y="40" width="35" height="90" rx="3"/>
+        <rect x="195" y="40" width="35" height="90" rx="3"/>
+        <rect x="240" y="100" width="35" height="30" rx="3"/>
+        <rect x="285" y="115" width="35" height="15" rx="3"/>
+        <rect x="330" y="115" width="35" height="15" rx="3"/>
+      </g>
+      <!-- X-labels -->
+      <g font-family="JetBrains Mono,monospace" font-size="8" fill="var(--muted)" text-anchor="middle">
+        <text x="77" y="144">2€</text>
+        <text x="122" y="144">3€</text>
+        <text x="167" y="144">4€</text>
+        <text x="212" y="144">5€</text>
+        <text x="257" y="144">7,50€</text>
+        <text x="302" y="144">10€</text>
+        <text x="347" y="144">100€</text>
+      </g>
+      <!-- Y-labels -->
+      <g font-family="JetBrains Mono,monospace" font-size="8" fill="var(--muted)" text-anchor="end">
+        <text x="45" y="133">0</text>
+        <text x="45" y="118">1</text>
+        <text x="45" y="88">3</text>
+        <text x="45" y="58">5</text>
+        <text x="45" y="28">7</text>
+        <text x="45" y="13">8</text>
+      </g>
+      <!-- Counts on bars -->
+      <g font-family="JetBrains Mono,monospace" font-size="9" fill="var(--rose)" text-anchor="middle">
+        <text x="77" y="7">8</text>
+        <text x="122" y="67">4</text>
+        <text x="167" y="37">6</text>
+        <text x="212" y="37">6</text>
+        <text x="257" y="97">2</text>
+        <text x="302" y="112">1</text>
+        <text x="347" y="112">1</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="two-col">
+    <div class="sub">
+      <div class="sub-label">b) Arithmetisches Mittel</div>
+      <div class="steps">
+        Summe: 8×2+4×3+6×4+6×5<br>
+        +2×7,5+1×10+1×100<br>
+        = 16+12+24+30+15+10+100<br>
+        = 207 €<br>
+        n = 8+4+6+6+2+1+1 = 28<br>
+        x̄ = 207 / 28 ≈ <span>7,39 €</span>
+      </div>
+      <div class="result rose">x̄ ≈ 7,39 €</div>
+    </div>
+    <div class="sub">
+      <div class="sub-label">c) Zentralwert, Modal, Spannweite</div>
+      <div class="steps">
+        n=28 → Median zwischen<br>
+        14. und 15. Wert<br>
+        Sortiert: ...4€(14.)...4€(15.)...<br>
+        <span class="arr">→</span> Zentralwert = <span>4,00 €</span><br>
+        Modalwert = <span>2 € und 4 € und 5 €</span><br>
+        Spannweite = 100−2 = <span>98 €</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" style="margin-top:0.5rem">
+    <div class="sub-label">d) Warum nicht arithmetisches Mittel?</div>
+    <p style="font-size:0.88rem">Der Ausreißer von <strong>100 €</strong> verzerrt das arithmetische Mittel stark nach oben (7,39 €), obwohl die meisten Spenden zwischen 2–5 € lagen. Der <strong>Zentralwert (4 €)</strong> beschreibt den typischen Betrag besser.</p>
+  </div>
+</div>
+
+<!-- Aufgabe 4: Werkstück -->
+<div class="task-card violet">
+  <div class="task-title"><span class="task-num">Aufgabe 4</span> Prismenförmiges Werkstück (a = 12 mm) <span class="be-badge">6 BE</span></div>
+
+  <div class="sub">
+    <div class="sub-label">Werkstück: Quader − 2 Nuten (Abmessungen in a)</div>
+    <svg width="100%" viewBox="0 0 440 200" style="max-width:440px;margin:0.4rem 0">
+      <!-- Isometrische Skizze des Werkstücks -->
+      <!-- Outer block: 4a×3a×8a -->
+      <!-- Vereinfachte Frontalansicht -->
+      <rect x="30" y="30" width="180" height="130" rx="4" fill="rgba(155,127,212,0.1)" stroke="var(--violet)" stroke-width="1.5"/>
+      <!-- zwei Nuten oben links und rechts -->
+      <rect x="30" y="30" width="45" height="45" rx="2" fill="var(--bg)" stroke="var(--violet)" stroke-width="1.5"/>
+      <rect x="165" y="30" width="45" height="45" rx="2" fill="var(--bg)" stroke="var(--violet)" stroke-width="1.5"/>
+      <!-- Innenlinien -->
+      <line x1="75" y1="30" x2="75" y2="75" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="165" y1="30" x2="165" y2="75" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,3"/>
+      <!-- Dimensionen -->
+      <text x="110" y="22" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">4a = 48 mm</text>
+      <line x1="30" y1="18" x2="210" y2="18" stroke="var(--muted)" stroke-width="0.8"/>
+      <text x="220" y="100" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9">3a=36 mm</text>
+      <text x="52" y="55" fill="var(--violet)" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">Nut</text>
+      <text x="187" y="55" fill="var(--violet)" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">Nut</text>
+      <text x="110" y="120" fill="var(--text)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">Profilstahl</text>
+
+      <!-- Volumen-Schema -->
+      <rect x="270" y="20" width="155" height="160" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+      <text x="348" y="42" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">V Berechnung</text>
+      <line x1="275" y1="50" x2="420" y2="50" stroke="var(--border)" stroke-width="1"/>
+      <text x="348" y="68" fill="var(--text)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">V_gesamt = 4a×3a×8a</text>
+      <text x="348" y="84" fill="var(--text)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">= 96a³</text>
+      <text x="348" y="105" fill="var(--rose)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">−2×(a×a×8a)</text>
+      <text x="348" y="120" fill="var(--rose)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">= −16a³</text>
+      <line x1="275" y1="128" x2="420" y2="128" stroke="var(--border)" stroke-width="1"/>
+      <text x="348" y="145" fill="var(--gold2)" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">V = 80a³</text>
+      <text x="348" y="165" fill="var(--violet)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">a=12: V=80×1728</text>
+      <text x="348" y="178" fill="var(--violet)" font-family="JetBrains Mono,monospace" font-size="11" text-anchor="middle" font-weight="600">= 138 240 mm³</text>
+    </svg>
+  </div>
+
+  <div class="two-col">
+    <div class="sub">
+      <div class="sub-label">b) Volumen für a = 12 mm</div>
+      <div class="steps">
+        V_Block = 48×36×96 = 165 888 mm³<br>
+        V_Nut = 12×12×96 = 13 824 mm³<br>
+        V = 165 888 − 2×13 824<br>
+        <span class="arr">→</span> <span>138 240 mm³</span>
+      </div>
+      <div class="result">138 240 mm³</div>
+    </div>
+    <div class="sub">
+      <div class="sub-label">c) Formel in Abhängigkeit von a</div>
+      <div class="steps">
+        V = 4a·3a·8a − 2·(a·a·8a)<br>
+        = 96a³ − 16a³<br>
+        <span class="arr">→</span> <span>V = 80a³</span>
+      </div>
+      <div class="result">V(a) = 80 · a³</div>
+    </div>
+  </div>
+</div>
+
+<!-- Aufgabe 5: Goitzsche Rundweg -->
+<div class="task-card sage">
+  <div class="task-title"><span class="task-num">Aufgabe 5</span> Rundweg Goitzsche — Trigonometrie <span class="be-badge">6 BE</span></div>
+
+  <div class="sub">
+    <div class="sub-label">Kartenübersicht des Rundweges</div>
+    <svg width="100%" viewBox="0 0 400 280" style="max-width:400px;margin:0.4rem 0">
+      <!-- Background -->
+      <rect x="0" y="0" width="400" height="280" rx="8" fill="#161410"/>
+      <!-- Seen (schematic) -->
+      <ellipse cx="240" cy="80" rx="40" ry="25" fill="rgba(77,184,176,0.2)" stroke="rgba(77,184,176,0.4)" stroke-width="1"/>
+      <text x="240" y="84" fill="var(--teal)" font-family="Nunito,sans-serif" font-size="8" text-anchor="middle">See</text>
+
+      <!-- Punkte: -->
+      <!-- Ecke HWS = oben rechts = (280,50) -->
+      <!-- Gänseblick = links mitte = (100,100) -->
+      <!-- Aussichtsturm = unten links = (80,220) -->
+      <!-- Paupitscher Eck = rechts unten = (280,200) -->
+
+      <!-- Linien -->
+      <!-- HWS to Gänseblick -->
+      <line x1="280" y1="50" x2="100" y2="100" stroke="rgba(125,184,125,0.5)" stroke-width="2" stroke-dasharray="6,4"/>
+      <!-- Gänseblick to AT: 1,6 km -->
+      <line x1="100" y1="100" x2="80" y2="220" stroke="var(--sage)" stroke-width="2.5"/>
+      <!-- AT to Paupitscher Eck: 1,8 km -->
+      <line x1="80" y1="220" x2="280" y2="200" stroke="var(--sage)" stroke-width="2.5"/>
+      <!-- Paupitscher Eck to HWS: 1,9 km -->
+      <line x1="280" y1="200" x2="280" y2="50" stroke="var(--sage)" stroke-width="2.5"/>
+      <!-- HWS to AT: Sichtlinie, berechnen -->
+      <line x1="280" y1="50" x2="80" y2="220" stroke="rgba(212,168,67,0.6)" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+      <!-- Punkte -->
+      <circle cx="280" cy="50" r="6" fill="var(--sage)"/>
+      <circle cx="100" cy="100" r="6" fill="var(--sage)"/>
+      <circle cx="80" cy="220" r="6" fill="var(--gold)"/>
+      <circle cx="280" cy="200" r="6" fill="var(--sage)"/>
+
+      <!-- Labels -->
+      <text x="290" y="48" fill="var(--text)" font-family="Nunito,sans-serif" font-size="10">Ecke Holzw.</text>
+      <text x="60" y="96" fill="var(--text)" font-family="Nunito,sans-serif" font-size="10">Gänseblick</text>
+      <text x="20" y="230" fill="var(--gold2)" font-family="Nunito,sans-serif" font-size="10">Aussichts-</text>
+      <text x="20" y="242" fill="var(--gold2)" font-family="Nunito,sans-serif" font-size="10">turm</text>
+      <text x="285" y="215" fill="var(--text)" font-family="Nunito,sans-serif" font-size="10">Paupitscher</text>
+      <text x="285" y="227" fill="var(--text)" font-family="Nunito,sans-serif" font-size="10">Eck</text>
+
+      <!-- Streckenmaße -->
+      <text x="82" y="165" fill="var(--sage)" font-family="JetBrains Mono,monospace" font-size="9" transform="rotate(-80,82,165)">1,6 km</text>
+      <text x="180" y="218" fill="var(--sage)" font-family="JetBrains Mono,monospace" font-size="9">1,8 km</text>
+      <text x="285" y="130" fill="var(--sage)" font-family="JetBrains Mono,monospace" font-size="9">1,9 km</text>
+      <!-- Winkel bei Gänseblick: 120° -->
+      <text x="112" y="115" fill="var(--violet)" font-family="JetBrains Mono,monospace" font-size="9">120°</text>
+      <!-- Sichtlinie -->
+      <text x="155" y="120" fill="var(--gold)" font-family="JetBrains Mono,monospace" font-size="9" transform="rotate(-40,155,120)">? (a)</text>
+    </svg>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">a) Entfernung Aussichtsturm → Ecke Holzweißiger See</div>
+    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.4rem">Dreieck AT – Gänseblick – Ecke HWS. Winkel bei Gänseblick = 120°. Gänseblick–AT = 1,6 km, Gänseblick–HWS = 1,9 km.</p>
+    <div class="steps">
+      Kosinussatz: c² = a² + b² − 2ab·cos(C)<br>
+      d² = 1,6² + 1,9² − 2·1,6·1,9·cos(120°)<br>
+      = 2,56 + 3,61 − 6,08·(−0,5)<br>
+      = 6,17 + 3,04 = 9,21<br>
+      <span class="arr">→</span> d = √9,21 ≈ <span>3,03 km</span>
+    </div>
+    <div class="result sage">≈ 3,03 km</div>
+  </div>
+
+  <div class="sub" style="margin-top:0.8rem">
+    <div class="sub-label">b) Gesamtlänge Rundweg</div>
+    <svg width="100%" viewBox="0 0 480 60" style="max-width:480px;margin:0.3rem 0">
+      <!-- Segments -->
+      <rect x="10" y="15" width="60" height="25" rx="4" fill="rgba(125,184,125,0.15)" stroke="var(--sage)" stroke-width="1"/>
+      <text x="40" y="31" fill="var(--sage)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">HWS–G</text>
+      <text x="40" y="52" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">≈3,03 km</text>
+
+      <text x="76" y="30" fill="var(--gold)" font-family="Nunito,sans-serif" font-size="16">+</text>
+
+      <rect x="90" y="15" width="55" height="25" rx="4" fill="rgba(125,184,125,0.15)" stroke="var(--sage)" stroke-width="1"/>
+      <text x="118" y="31" fill="var(--sage)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">G–AT</text>
+      <text x="118" y="52" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">1,6 km</text>
+
+      <text x="150" y="30" fill="var(--gold)" font-family="Nunito,sans-serif" font-size="16">+</text>
+
+      <rect x="163" y="15" width="60" height="25" rx="4" fill="rgba(125,184,125,0.15)" stroke="var(--sage)" stroke-width="1"/>
+      <text x="193" y="31" fill="var(--sage)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">AT–PE</text>
+      <text x="193" y="52" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">1,8 km</text>
+
+      <text x="228" y="30" fill="var(--gold)" font-family="Nunito,sans-serif" font-size="16">+</text>
+
+      <rect x="242" y="15" width="65" height="25" rx="4" fill="rgba(125,184,125,0.15)" stroke="var(--sage)" stroke-width="1"/>
+      <text x="275" y="31" fill="var(--sage)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">PE–HWS</text>
+      <text x="275" y="52" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">1,9 km</text>
+
+      <text x="312" y="30" fill="var(--gold)" font-family="Nunito,sans-serif" font-size="16">=</text>
+
+      <rect x="328" y="10" width="140" height="35" rx="6" fill="rgba(212,168,67,0.12)" stroke="var(--gold)" stroke-width="1.5"/>
+      <text x="398" y="32" fill="var(--gold2)" font-family="JetBrains Mono,monospace" font-size="13" text-anchor="middle" font-weight="600">≈ 8,33 km</text>
+    </svg>
+    <div class="steps">3,03 + 1,6 + 1,8 + 1,9 = <span>≈ 8,33 km</span></div>
+    <div class="result sage">Gesamtlänge ≈ 8,33 km</div>
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ===== WAHLAUFGABEN ===== -->
+<div class="section-label">Teil B — Wahlaufgaben <span class="choice-badge">Eine wählen</span></div>
+
+<!-- W6.1: Würfelspiel -->
+<div class="task-card gold">
+  <div class="task-title"><span class="task-num">Wahlaufgabe 6.1</span> Super-Würfelspiel — Stochastik <span class="be-badge">8 BE</span></div>
+  <p style="color:var(--muted);font-size:0.88rem;margin-bottom:1rem;">Kleiner Würfel: 2 von 6 Seiten = ☺ → P(☺)=1/3. Großer Würfel: 1 von 6 Seiten = ☺ → P(☺)=1/6. Einsatz: 1 €.</p>
+
+  <div class="sub">
+    <div class="sub-label">a) Baumdiagramm</div>
+    <svg width="100%" viewBox="0 0 500 260" style="max-width:500px;margin:0.4rem 0">
+      <!-- Start -->
+      <circle cx="50" cy="130" r="18" fill="var(--surface)" stroke="var(--gold)" stroke-width="2"/>
+      <text x="50" y="134" fill="var(--gold)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">Start</text>
+
+      <!-- ☺ (1/3) -->
+      <line x1="68" y1="120" x2="185" y2="70" stroke="var(--sage)" stroke-width="2"/>
+      <circle cx="200" cy="65" r="22" fill="var(--surface)" stroke="var(--sage)" stroke-width="2"/>
+      <text x="200" y="62" fill="var(--sage)" font-family="Nunito,sans-serif" font-size="14" text-anchor="middle">☺</text>
+      <text x="200" y="76" fill="var(--sage)" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">1/3</text>
+      <text x="128" y="82" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9">1/3</text>
+
+      <!-- ☹ (2/3) -->
+      <line x1="68" y1="140" x2="185" y2="195" stroke="var(--rose)" stroke-width="2"/>
+      <circle cx="200" cy="210" r="22" fill="var(--surface)" stroke="var(--rose)" stroke-width="2"/>
+      <text x="200" y="207" fill="var(--rose)" font-family="Nunito,sans-serif" font-size="14" text-anchor="middle">☹</text>
+      <text x="200" y="221" fill="var(--rose)" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">2/3</text>
+      <text x="128" y="175" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9">2/3</text>
+
+      <!-- Nach ☺: großer Würfel ☺(1/6), ☹(5/6) -->
+      <line x1="222" y1="58" x2="318" y2="28" stroke="var(--sage)" stroke-width="1.5"/>
+      <circle cx="332" cy="24" r="20" fill="var(--surface)" stroke="var(--sage)" stroke-width="1.5"/>
+      <text x="332" y="21" fill="var(--sage)" font-family="Nunito,sans-serif" font-size="13" text-anchor="middle">☺</text>
+      <text x="332" y="32" fill="var(--sage)" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">1/6</text>
+      <text x="275" y="32" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="8">1/6</text>
+      <!-- Result -->
+      <text x="360" y="18" fill="var(--gold2)" font-family="JetBrains Mono,monospace" font-size="8">beide☺ → 3€</text>
+      <text x="360" y="28" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="8">P=1/3·1/6=1/18</text>
+
+      <line x1="222" y1="72" x2="318" y2="108" stroke="var(--rose)" stroke-width="1.5"/>
+      <circle cx="332" cy="112" r="20" fill="var(--surface)" stroke="var(--rose)" stroke-width="1.5"/>
+      <text x="332" y="109" fill="var(--rose)" font-family="Nunito,sans-serif" font-size="13" text-anchor="middle">☹</text>
+      <text x="332" y="120" fill="var(--rose)" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">5/6</text>
+      <text x="275" y="100" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="8">5/6</text>
+      <text x="360" y="106" fill="var(--teal)" font-family="JetBrains Mono,monospace" font-size="8">nur kl.☺ → 2€</text>
+      <text x="360" y="116" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="8">P=1/3·5/6=5/18</text>
+
+      <!-- Nach ☹ (groß): ☺(1/6), ☹(5/6) -->
+      <line x1="222" y1="200" x2="318" y2="170" stroke="var(--teal)" stroke-width="1.5"/>
+      <circle cx="332" cy="166" r="20" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+      <text x="332" y="163" fill="var(--teal)" font-family="Nunito,sans-serif" font-size="13" text-anchor="middle">☺</text>
+      <text x="332" y="174" fill="var(--teal)" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">1/6</text>
+      <text x="275" y="157" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="8">1/6</text>
+      <text x="360" y="160" fill="var(--teal)" font-family="JetBrains Mono,monospace" font-size="8">nur gr.☺ → 2€</text>
+      <text x="360" y="170" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="8">P=2/3·1/6=2/18</text>
+
+      <line x1="222" y1="218" x2="318" y2="245" stroke="var(--rose)" stroke-width="1.5"/>
+      <circle cx="332" cy="248" r="20" fill="var(--surface)" stroke="var(--rose)" stroke-width="1.5"/>
+      <text x="332" y="245" fill="var(--rose)" font-family="Nunito,sans-serif" font-size="13" text-anchor="middle">☹</text>
+      <text x="332" y="256" fill="var(--rose)" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">5/6</text>
+      <text x="275" y="244" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="8">5/6</text>
+      <text x="360" y="244" fill="var(--rose)" font-family="JetBrains Mono,monospace" font-size="8">keiner☺ → 0€</text>
+      <text x="360" y="254" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="8">P=2/3·5/6=10/18</text>
+    </svg>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">b) Wahrscheinlichkeiten und Erwartungswert</div>
+    <svg width="100%" viewBox="0 0 480 130" style="max-width:480px;margin:0.4rem 0">
+      <rect x="10" y="10" width="460" height="110" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+      <!-- Header -->
+      <rect x="10" y="10" width="460" height="22" rx="6" fill="var(--border)"/>
+      <text x="100" y="25" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">Auszahlung X</text>
+      <text x="240" y="25" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">Wahrscheinlichkeit P</text>
+      <text x="410" y="25" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">X · P</text>
+      <!-- Row 1: 3€ -->
+      <text x="100" y="52" fill="var(--gold2)" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">3 €</text>
+      <text x="240" y="52" fill="var(--text)" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">P = 1/18 ≈ 5,6%</text>
+      <text x="410" y="52" fill="var(--text)" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">3/18</text>
+      <!-- Row 2: 2€ -->
+      <text x="100" y="74" fill="var(--teal)" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">2 €</text>
+      <text x="240" y="74" fill="var(--text)" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">P = 7/18 ≈ 38,9%</text>
+      <text x="410" y="74" fill="var(--text)" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">14/18</text>
+      <!-- Row 3: 0€ -->
+      <text x="100" y="96" fill="var(--rose)" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">0 €</text>
+      <text x="240" y="96" fill="var(--text)" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">P = 10/18 ≈ 55,6%</text>
+      <text x="410" y="96" fill="var(--text)" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">0</text>
+      <!-- Sum -->
+      <line x1="10" y1="102" x2="470" y2="102" stroke="var(--border)" stroke-width="1"/>
+      <text x="280" y="118" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">E(X) = 17/18 ≈</text>
+      <text x="410" y="118" fill="var(--gold2)" font-family="JetBrains Mono,monospace" font-size="11" text-anchor="middle" font-weight="600">0,94 €</text>
+    </svg>
+    <div class="steps">
+      E(X) = 3·(1/18) + 2·(7/18) + 0·(10/18)<br>
+      = 3/18 + 14/18 = 17/18 ≈ <span>0,94 €</span>
+    </div>
+    <p style="font-size:0.88rem;margin-top:0.6rem">Einsatz = 1 €, Erwartungswert = 0,94 € → <span class="check">Schausteller macht langfristig Gewinn</span> (≈ 6 Cent pro Spiel).</p>
+  </div>
+</div>
+
+<!-- W6.2: Firmenlogo -->
+<div class="task-card teal">
+  <div class="task-title"><span class="task-num">Wahlaufgabe 6.2</span> Firmenlogo — Dreieck mit Trapezen <span class="be-badge">8 BE</span></div>
+
+  <div class="sub">
+    <div class="sub-label">Logo: gleichseitiges Dreieck mit 3 gleichschenkligen Trapezen</div>
+    <svg width="100%" viewBox="0 0 360 300" style="max-width:320px;margin:0.4rem auto;display:block">
+      <!-- Gleichseitiges Dreieck: a=540cm. Seite=4,5×120=540cm -->
+      <!-- SVG skaliert: Seite=240px, Höhe=207.8px -->
+      <!-- Dreieckspunkte: oben=(180,20), links=(60,228), rechts=(300,228) -->
+      <polygon points="180,20 60,228 300,228" fill="rgba(77,184,176,0.08)" stroke="var(--teal)" stroke-width="2"/>
+
+      <!-- 3 Trapeze: passend eingezeichnet (schematisch) -->
+      <!-- Trapez oben (unter Spitze) -->
+      <polygon points="180,20 148,76 212,76" fill="rgba(77,184,176,0.4)" stroke="var(--teal)" stroke-width="1.5"/>
+      <!-- Trapez unten links -->
+      <polygon points="60,228 92,172 92,228" fill="rgba(77,184,176,0.4)" stroke="var(--teal)" stroke-width="1.5"/>
+      <!-- Trapez unten rechts -->
+      <polygon points="300,228 268,172 268,228" fill="rgba(77,184,176,0.4)" stroke="var(--teal)" stroke-width="1.5"/>
+
+      <!-- Beschriftungen -->
+      <text x="180" y="252" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">Seite = 540 cm</text>
+      <!-- Trapez-Maße -->
+      <text x="180" y="95" fill="var(--teal)" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">a=120cm, b=360cm</text>
+      <text x="75" y="205" fill="var(--teal)" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle" transform="rotate(-60,75,205)">Trapez</text>
+      <text x="288" y="205" fill="var(--teal)" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle" transform="rotate(60,288,205)">Trapez</text>
+
+      <!-- Weiß = Mitte -->
+      <text x="180" y="170" fill="var(--muted)" font-family="Nunito,sans-serif" font-size="11" text-anchor="middle">weiße Fläche</text>
+    </svg>
+  </div>
+
+  <div class="two-col">
+    <div class="sub">
+      <div class="sub-label">a) Seitenlänge Dreieck</div>
+      <div class="steps">Seite = 4,5 × Schenkel<br>= 4,5 × 120 cm = <span>540 cm</span></div>
+      <div class="result">540 cm</div>
+    </div>
+    <div class="sub">
+      <div class="sub-label">c) Höhe eines Trapezes</div>
+      <div class="steps">
+        Schenkel s=120, kurze Seite a_k:<br>
+        (b−a)/2 = (360−a_k)/2<br>
+        h_T = √(s²−((b−a_k)/2)²)<br>
+        Für a_k=120: (360-120)/2=120<br>
+        h_T = √(120²−120²) ... <br>
+        Geometrie: h_T = 120·sin(60°)<br>
+        ≈ <span>103,9 cm</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">Flächeninhalte</div>
+    <div class="steps">
+      A_Trapez = (a+b)/2 · h = (120+360)/2 · 103,9 = 240 × 103,9 ≈ <span>24 936 cm²</span><br>
+      A_Dreieck (gleichseitig, a=540): = (√3/4)·540² ≈ <span>126 357 cm²</span><br>
+      A_weiß = 126 357 − 3×24 936 = 126 357 − 74 808 ≈ <span>51 549 cm² ≈ 5,15 m²</span>
+    </div>
+    <div class="result">Weiße Fläche ≈ 5,15 m²</div>
+  </div>
+</div>
+
+<!-- W6.3: Trinkwasser -->
+<div class="task-card rose">
+  <div class="task-title"><span class="task-num">Wahlaufgabe 6.3</span> Trinkwasser — Familie Klein <span class="be-badge">8 BE</span></div>
+
+  <div class="sub">
+    <div class="sub-label">a) Vierteljährliche Vorauszahlung (9 m³/Monat)</div>
+    <!-- Kosten-Visualisierung -->
+    <svg width="100%" viewBox="0 0 440 90" style="max-width:440px;margin:0.4rem 0">
+      <rect x="10" y="10" width="200" height="65" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+      <text x="110" y="28" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">pro Monat</text>
+      <text x="110" y="48" fill="var(--teal)" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">9m³ × 2,14 € = 19,26 €</text>
+      <text x="110" y="65" fill="var(--rose)" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">+ 8,19 € Grundgebühr</text>
+      <text x="228" y="52" fill="var(--gold)" font-family="Nunito,sans-serif" font-size="20">×3</text>
+      <rect x="268" y="10" width="155" height="65" rx="6" fill="rgba(224,112,112,0.08)" stroke="var(--rose)" stroke-width="1.5"/>
+      <text x="346" y="30" fill="var(--muted)" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">pro Quartal</text>
+      <text x="346" y="55" fill="var(--gold2)" font-family="JetBrains Mono,monospace" font-size="14" text-anchor="middle" font-weight="600">82,35 €</text>
+    </svg>
+    <div class="steps">
+      Monat: 9×2,14 + 8,19 = 19,26 + 8,19 = 27,45 €<br>
+      Quartal: 27,45 × 3 = <span>82,35 €</span>
+    </div>
+    <div class="result rose">82,35 € / Quartal</div>
+  </div>
+
+  <div class="sub" style="margin-top:0.8rem">
+    <div class="sub-label">b) Wasserpreis vor Preiserhöhung & Gesamtkosten Nachbarfamilie</div>
+    <div class="steps">
+      Vor Erhöhung: 2,14 € / 1,10 = <span>1,945 € ≈ 1,95 €/m³</span><br><br>
+      Verbrauch Nachbarfamilie (30.09.2009 – 31.12.2010):<br>
+      Q4/09: 225−207=18m³ | Q1/10: 246−225=21m³<br>
+      Q2/10: 270−246=24m³ | Q3/10: 297−270=27m³<br>
+      Q4/10: 319−297=22m³ | Gesamt: <span>112 m³</span><br><br>
+      Kosten bis 30.06.10 (alter Preis 1,945€): 18+21+24=63m³<br>
+      → 63×1,945 + 5×8,19 = 122,54 + 40,95 = 163,49 €<br>
+      Kosten ab 01.07.10 (neuer Preis 2,14€): 27+22=49m³<br>
+      → 49×2,14 + 3×8,19 = 104,86 + 24,57 = 129,43 €<br>
+      <span class="arr">→</span> Gesamt: 163,49 + 129,43 = <span>≈ 292,92 €</span>
+    </div>
+    <div class="result rose">≈ 292,92 € gesamt</div>
+  </div>
+
+  <div class="sub" style="margin-top:0.8rem">
+    <div class="sub-label">c) Würfelförmiges Behältnis 10 m Kantenlänge — passt Klotzsches Tagesverbrauch rein?</div>
+    <svg width="100%" viewBox="0 0 380 110" style="max-width:380px;margin:0.4rem 0">
+      <!-- Würfel -->
+      <rect x="10" y="20" width="80" height="80" fill="rgba(77,184,176,0.1)" stroke="var(--teal)" stroke-width="2"/>
+      <line x1="10" y1="20" x2="30" y2="5" stroke="var(--teal)" stroke-width="1.5"/>
+      <line x1="90" y1="20" x2="110" y2="5" stroke="var(--teal)" stroke-width="1.5"/>
+      <line x1="30" y1="5" x2="110" y2="5" stroke="var(--teal)" stroke-width="1.5"/>
+      <line x1="110" y1="5" x2="110" y2="85" stroke="var(--teal)" stroke-width="1.5"/>
+      <line x1="90" y1="100" x2="110" y2="85" stroke="var(--teal)" stroke-width="1.5"/>
+      <text x="60" y="65" fill="var(--teal)" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">10m×10m×10m</text>
+      <text x="60" y="95" fill="var(--teal)" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">= 1000 m³</text>
+      <!-- Rechnung -->
+      <g transform="translate(130,10)" font-family="JetBrains Mono,monospace" font-size="9" fill="var(--text)">
+        <text x="0" y="18">13 518 Einw. × 89,3 l/Tag</text>
+        <text x="0" y="36">= 1 207 157,4 l</text>
+        <text x="0" y="54">= 1 207,16 m³</text>
+        <line x1="0" y1="62" x2="230" y2="62" stroke="var(--border)" stroke-width="1"/>
+        <text x="0" y="78" fill="var(--rose)">Behältnis: 1000 m³</text>
+        <text x="0" y="95" fill="var(--gold2)">1207 m³ &gt; 1000 m³</text>
+        <text x="0" y="108" fill="var(--rose)">→ NEIN, passt nicht!</text>
+      </g>
+    </svg>
+    <div class="result rose">Nein — 1 207 m³ > 1 000 m³ Kapazität</div>
+  </div>
+</div>
+
+</main>
+</body>
+</html>
